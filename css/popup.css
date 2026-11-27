@@ -1,0 +1,136 @@
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 9999;
+}
+
+.popup-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 30px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+  animation: fadeIn 0.3s ease;
+  position: relative;
+}
+
+/* Type-based coloring (future-proof) */
+.popup-box[data-type='success'] h2 {
+  color: #2e7d32;
+}
+.popup-box[data-type='error'] h2 {
+  color: #c62828;
+}
+.popup-box[data-type='warning'] h2 {
+  color: #ff9800;
+}
+.popup-box[data-type='info'] h2 {
+  color: #1976d2;
+}
+
+.popup-box h2 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+}
+
+.popup-box p {
+  color: #555;
+  margin: 10px 0 20px;
+  font-size: 1rem;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.popup-btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  min-width: 80px;
+  transition: background 0.25s ease;
+}
+
+.confirm-btn {
+  background: #00bcd4;
+  color: white;
+}
+.confirm-btn:hover {
+  background: #0097a7;
+}
+
+.cancel-btn {
+  background: #eee;
+  color: #333;
+}
+.cancel-btn:hover {
+  background: #ddd;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#reward-list {
+  display: none;
+}
+/* Style riêng cho popup Undo */
+.popup-box[data-type='undo'] {
+  background: #1a1a2e;
+  color: white;
+  box-shadow: 0 0 1rem rgba(0, 255, 255, 0.4);
+  border-radius: 0.75rem;
+  padding: 1.5rem 2rem;
+  max-width: 90vw;
+  min-width: 16rem;
+  text-align: center;
+  font-size: 1rem;
+  width: fit-content;
+}
+
+.popup-box[data-type='undo'] h2 {
+  color: #00ffff;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.popup-box[data-type='undo'] .popup-btn {
+  margin-top: 1.25rem;
+  padding: 0.625rem 1.25rem;
+  background: rgba(0, 255, 255, 0.2);
+  border: none;
+  border-radius: 0.5rem;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.popup-box[data-type='undo'] .popup-btn:hover {
+  background: rgba(0, 255, 255, 0.6);
+}
